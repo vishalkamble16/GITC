@@ -1,0 +1,35 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Get source code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Build Stage
+      - name: Build
+        run: echo "Building the application..."
+
+      # Test Stage
+      - name: Test
+        run: echo "Running tests..."
+
+      # Run Stage
+      - name: Run
+        run: echo "Starting the application..."
+
+      # Deploy Stage
+      - name: Deploy
+        run: echo "Deploying the application..."
+
+      # Monitor Stage
+      - name: Monitor
+        run: echo "Monitoring application..."
