@@ -1,0 +1,75 @@
+name: Python CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  # Stage 1
+  checkout:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Repository Downloaded
+        run: echo "Repository downloaded successfully."
+
+  # Stage 2
+  setup:
+    needs: checkout
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Check Python Version
+        run: python --version
+
+  # Stage 3
+  build:
+    needs: setup
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Build Application
+        run: echo "Building the application..."
+
+  # Stage 4
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Run Python Program
+        run: python hello.py
+
+      - name: Testing Completed
+        run: echo "Application tested successfully."
+
+  # Stage 5
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Deploy Application
+        run: echo "Deploying application..."
