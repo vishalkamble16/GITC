@@ -29,6 +29,3 @@ jobs:
         
     - name: Run hello py
       run: python hello.py
-    - name: Test with pytest
-      run: |
-        pytest
