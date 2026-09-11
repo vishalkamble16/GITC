@@ -1,9 +1,6 @@
 name: CI/CD Pipeline
 
 on:
-  push:
-    branches:
-      - test
   schedule:
     - cron: "*/2 * * * *"    
   
