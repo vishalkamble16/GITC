@@ -3,9 +3,7 @@ name: CI/CD Pipeline
 on:
   push:
     branches:
-      - main
-  schedule:
-    - cron: "*/1 * * * *"    
+      - main  
 
 jobs:
   pipeline:
